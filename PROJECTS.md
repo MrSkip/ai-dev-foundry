@@ -10,3 +10,4 @@ the same pipeline.
 
 | Project | Path | Remote | Bootstrapped | Foundry commit | Status |
 |---|---|---|---|---|---|
+| family-wisdom-v2 | `~/Documents/Projects/family-wisdom-v2` | [MrSkip/family-wisdom-v2](https://github.com/MrSkip/family-wisdom-v2) (private) | 2026-07-11 | `5a46b2b` | Foundation — gate 1 pending |
