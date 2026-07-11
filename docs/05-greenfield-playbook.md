@@ -51,6 +51,34 @@ Exit criterion (same as Phase 0): an agent can clone, read `AGENTS.md`, run
 the documented checks, and get an unambiguous green/red — reached in an
 afternoon instead of a week.
 
+## Stack packs — Day 1 from files, not improvisation
+
+Stack-specific best practice lives in
+[`../templates/stacks/`](../templates/stacks/) as **packs**: toolchain
+configs, CI, enforcement hooks, a walking-skeleton exemplar, and a short
+conventions doc per stack. `foundry-bootstrap` copies the pack in instead of
+hand-rolling the toolchain each session
+([ADR 0003](../decisions/0003-stack-packs.md)).
+
+The design rule is the **enforcement ladder** — push every rule as far down
+as it will go, because prose compliance is ~25–40% while deterministic
+checks run ~95%:
+
+1. **Mechanical**: ruff/pyright/CI config, hooks — agent-agnostic by
+   construction; the toolchain doesn't care who wrote the code.
+2. **Imitable**: exemplar files named in `AGENTS.md` — agents copy working
+   code far more reliably than they follow abstract guidance.
+3. **Prose**: a short `AGENTS.md` conventions section — last resort only.
+
+Packs are **extracted, never speculative**: content enters a pack after it
+shipped green in a real project (the Python pack is the `family-wisdom-v2`
+bootstrap, verbatim), or when a recurring gate-3/gate-4 finding demands it.
+The evolution loop mirrors the escaped-defect KPI: a convention violated
+twice becomes a ruff rule, CI step, or hook — updated in the pack, so every
+future bootstrap inherits the lesson. Per-stack design-guidance *skills* are
+deliberately deferred until slice failure data proves the plan gate + strict
+tooling + exemplars insufficient.
+
 ## The loop — how every slice ships (this is "the flow")
 
 Repeat per vertical slice. One slice per agent session; single writer; the

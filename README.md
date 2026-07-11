@@ -40,7 +40,7 @@ The stages are commodity; the checkpoints and the loop are what you own.
 | [`docs/04-rollout-plan.md`](docs/04-rollout-plan.md) | Phase 0→4 adoption on an *existing* codebase |
 | [`docs/05-greenfield-playbook.md`](docs/05-greenfield-playbook.md) | **Start here for a new project**: idea → spec → bootstrap → the slice loop |
 | [`docs/research/`](docs/research/) | The raw, cited, fact-checked research notes (10 dimensions) |
-| [`templates/`](templates/) | `AGENTS.md`, `CLAUDE.md`, spec + checkpoint-policy starting points |
+| [`templates/`](templates/) | `AGENTS.md`, `CLAUDE.md`, spec + checkpoint-policy starting points; per-stack packs in [`templates/stacks/`](templates/stacks/) |
 | [`skills/`](skills/) | The pipeline as Claude Code skills: `/foundry-spec`, `/foundry-bootstrap`, `/foundry-slice` |
 | [`PROJECTS.md`](PROJECTS.md) | Registry of projects bootstrapped by the foundry (the foundry↔project link) |
 | [`examples/`](examples/) | Worked examples (Phase 0 on `family-wisdom`) |

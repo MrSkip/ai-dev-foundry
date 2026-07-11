@@ -11,7 +11,10 @@ to run it (`templates/`, `skills/`).
 - `docs/research/` — the cited evidence layer. Each file ends with
   **Fact-check corrections** — the load-bearing part.
 - `decisions/` — ADRs (`NNNN-slug.md`). New significant decision → new ADR.
-- `templates/` — copy-into-target-project starting points.
+- `templates/` — copy-into-target-project starting points. `templates/stacks/`
+  holds per-stack packs (toolchain configs, hooks, skeleton, conventions)
+  consumed by `foundry-bootstrap`; packs are extracted from shipped
+  projects, never speculative (ADR 0003).
 - `skills/` — Claude Code skills, symlinked into `~/.claude/skills/` so they
   work in any repo: `foundry-spec`, `foundry-bootstrap`, `foundry-slice`.
 - `PROJECTS.md` — registry of bootstrapped projects; `foundry-bootstrap`

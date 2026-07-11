@@ -12,6 +12,8 @@ project starts from. Target: one session.
 Read first:
 - `~/Documents/Projects/ai-dev-foundry/docs/05-greenfield-playbook.md`
 - `~/Documents/Projects/ai-dev-foundry/templates/`
+- `~/Documents/Projects/ai-dev-foundry/templates/stacks/` — the stack packs;
+  read the chosen stack's pack README before scaffolding.
 
 Two modes:
 
@@ -35,7 +37,8 @@ Two modes:
   2. **Stack**: recommend the most agent-legible mainstream stack for the
      idea (typed, well-documented, fast deterministic toolchain — e.g.
      Python + uv + ruff + pyright + pytest, or TypeScript/Next.js +
-     vitest); offer 1–2 sane alternatives.
+     vitest); offer 1–2 sane alternatives. Prefer a stack that has a pack
+     in `templates/stacks/` and say so in the recommendation.
   3. **Deploy**: production deploy today (playbook default — recommend it)
      or defer. If deferred, record deploy as the first open task and state
      what deferring risks (retrofitting deploy later is where side projects
@@ -56,14 +59,21 @@ In a **new sibling directory** (never inside the foundry repo):
 
 ## 3 — Toolchain, skeleton, CI, hooks
 
+- **If `templates/stacks/<stack>/` exists, use the pack**: copy its files to
+  the targets listed in the pack README, fill every slot it names (project
+  name, description, module rename), and distill its `conventions.md` into
+  the target `AGENTS.md` Conventions section. Do not hand-roll what the
+  pack provides. Only for a stack without a pack: scaffold by hand — then
+  extract the result into a new pack afterward (ADR 0003).
 - Toolchain per the chosen stack: formatter, linter, typechecker, test
   runner — run each documented command and confirm it actually works.
-- Walking skeleton per mode, covered by one real test, green.
+- Walking skeleton per mode (foundation mode: the pack's skeleton, renamed),
+  covered by one real test, green.
 - CI on every PR: lint + typecheck + tests + SAST/SCA, as required checks.
 - Enforcement hooks in the new repo's `.claude/settings.json`: confirm-on-
-  edit for test files, deny/ask for pushes to `main`. Verify the syntax
-  against current Claude Code hooks docs at write time — do not trust
-  memory.
+  edit for test files, deny/ask for pushes to `main`. Packs ship these
+  pre-verified; if writing hooks fresh, verify the syntax against current
+  Claude Code hooks docs at write time — do not trust memory.
 
 ## 4 — Remote (if chosen)
 
