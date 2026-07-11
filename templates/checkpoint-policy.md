@@ -18,6 +18,39 @@ fatigue). Place a human only where they hold context the agent lacks.
 Gates 1–3 are the cheap, high-leverage ones — front-load them. A misunderstanding
 caught at gate 1 costs a paragraph; caught at gate 5 it costs an incident.
 
+## What the human sees (the gate UX)
+
+A gate lives or dies on its review UX — verbose artifacts get rubber-stamped.
+Budget the human's attention per gate; when the budget is blown, shrink the
+artifact (usually: shrink the slice of work), never skip the gate.
+
+| # | Artifact the human reviews | Where | Budget |
+|---|---|---|---|
+| 1 | One-page spec: problem, goals/non-goals, testable acceptance criteria | In-repo file | ≤10 min |
+| 2 | Plan-mode output: design + ordered task list | Harness plan mode | ≤5 min |
+| 3 | The *test files* diff + CI status — not the implementation | PR (tests commit) | ≤10 min |
+| 4 | Diff + structured findings (schema below), risk-routed | PR review | ≤15 min |
+| 5 | Deploy summary + canary metrics | Deploy approval UI | ≤5 min |
+
+If a gate never rejects anything for weeks, it is either noise (loosen it) or
+upstream quality is genuinely high — check the escaped-defect KPI below before
+concluding which.
+
+## Pipeline KPIs (is the spine working?)
+
+Log per change; review monthly. These are what tell you whether the gates are
+high-signal or fatigue:
+
+- **Idea → production lead time** per slice.
+- **Human minutes per shipped slice**, summed across gates (target: the budgets
+  above).
+- **Gate rejection rate**, per gate — never-rejects is a loosening candidate;
+  always-rejects means an upstream stage is broken.
+- **Escaped defects**: bugs found in production that some gate should have
+  caught. Attribute each to a gate, fix the gate, and turn the bug into a
+  regression test / eval.
+- **Cost per merged change** (never per seat), once on API billing.
+
 ## Risk-based routing (gate 4)
 
 Not every PR needs a human read. Route by risk so humans spend attention where it

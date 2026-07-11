@@ -37,7 +37,8 @@ The stages are commodity; the checkpoints and the loop are what you own.
 | [`docs/01-reference-architecture.md`](docs/01-reference-architecture.md) | The pipeline, the 5 gates, and the 15% you build |
 | [`docs/02-tool-stack.md`](docs/02-tool-stack.md) | The recommended stack, stage by stage, plus what to avoid |
 | [`docs/03-reality-check.md`](docs/03-reality-check.md) | Corrected benchmarks, cost, security, and failure modes |
-| [`docs/04-rollout-plan.md`](docs/04-rollout-plan.md) | Phase 0→4 adoption, validating on `family-wisdom` first |
+| [`docs/04-rollout-plan.md`](docs/04-rollout-plan.md) | Phase 0→4 adoption on an *existing* codebase |
+| [`docs/05-greenfield-playbook.md`](docs/05-greenfield-playbook.md) | **Start here for a new project**: idea → spec → bootstrap → the slice loop |
 | [`docs/research/`](docs/research/) | The raw, cited, fact-checked research notes (10 dimensions) |
 | [`templates/`](templates/) | `AGENTS.md`, `CLAUDE.md`, spec + checkpoint-policy starting points |
 | [`examples/`](examples/) | Worked examples (Phase 0 on `family-wisdom`) |
@@ -61,10 +62,15 @@ The stages are commodity; the checkpoints and the loop are what you own.
 - Research complete (mid-2026, fan-out + adversarial fact-check). See
   `docs/research/`.
 - Design complete (this repo).
-- Implementation: **Phase 0 pending** on `family-wisdom`.
+- Implementation: `family-wisdom` restarting from scratch via the
+  [greenfield playbook](docs/05-greenfield-playbook.md).
 
 ## A standing caveat
 
 This space moved multiple times in H1 2026. Every specific benchmark number,
 price, and "beats-X" claim in here is largely vendor-self-reported. Re-verify
 against primary sources before betting on any single figure.
+
+**Freshness:** numbers verified as of **2026-07**; re-verify the volatile docs
+(`02-tool-stack.md`, `03-reality-check.md`, `docs/research/`) quarterly —
+next check due **2026-10**.

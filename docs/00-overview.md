@@ -45,6 +45,13 @@ Everything else is assembled. See
 [`01-reference-architecture.md`](01-reference-architecture.md) and
 [`02-tool-stack.md`](02-tool-stack.md).
 
+> **Scale note:** the list above is the full, team-scale system. At solo /
+> side-project scale most of it is deferred — GitHub's primitives (PRs,
+> required checks, branch + environment protection, git history) *are* the
+> state machine, gates, and audit ledger. See
+> [`05-greenfield-playbook.md`](05-greenfield-playbook.md) for which item to
+> build at which scale.
+
 ## Why supervised, and not fully autonomous (yet)
 
 The reality check (see [`03-reality-check.md`](03-reality-check.md)) is blunt:

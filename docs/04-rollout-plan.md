@@ -1,8 +1,13 @@
 # Rollout plan
 
-Adopt in phases, validating each on the sibling `family-wisdom` project before
-generalizing. Each phase is usable on its own — you get value without finishing
-the whole thing. Do not skip Phase 0.
+Adopt in phases. Each phase is usable on its own — you get value without
+finishing the whole thing. Do not skip Phase 0.
+
+> This plan is written for adopting the pipeline on an **existing** codebase.
+> For a brand-new project, Phase 0 collapses into an afternoon bootstrap and
+> the gates exist from the first commit — follow
+> [`05-greenfield-playbook.md`](05-greenfield-playbook.md) instead (that is
+> the path the `family-wisdom` restart takes).
 
 ## Phase 0 — foundation (highest ROI; do this first)
 
@@ -15,6 +20,10 @@ Make the repo legible to an agent and give it a ground-truth oracle.
 
 Exit criteria: an agent can clone, read `AGENTS.md`, run the build/test commands,
 and get a clear pass/fail. Without this, everything downstream is unreliable.
+
+> Hedge: "strong foundations absorb AI change volume" is contested — Faros's
+> 2026 telemetry found quality degradation across both high- and low-maturity
+> orgs. Treat Phase 0 as necessary, not sufficient; the gates do the rest.
 
 See the worked example: [`../examples/family-wisdom-phase0.md`](../examples/family-wisdom-phase0.md).
 

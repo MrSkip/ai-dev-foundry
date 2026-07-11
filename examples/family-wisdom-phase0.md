@@ -1,5 +1,11 @@
 # Example — Phase 0 on family-wisdom
 
+> **Status: superseded.** `family-wisdom` is being restarted from scratch, so
+> the greenfield path in
+> [`../docs/05-greenfield-playbook.md`](../docs/05-greenfield-playbook.md)
+> applies instead. This brownfield checklist is kept as the reference for
+> adopting the pipeline on an *existing* repo.
+
 A worked example of applying [Phase 0](../docs/04-rollout-plan.md) to the sibling
 `family-wisdom` project (a Python app: family event calendar, holiday reminders,
 personalized greetings, with a pytest suite and a daily event job).
