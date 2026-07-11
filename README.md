@@ -41,7 +41,27 @@ The stages are commodity; the checkpoints and the loop are what you own.
 | [`docs/05-greenfield-playbook.md`](docs/05-greenfield-playbook.md) | **Start here for a new project**: idea → spec → bootstrap → the slice loop |
 | [`docs/research/`](docs/research/) | The raw, cited, fact-checked research notes (10 dimensions) |
 | [`templates/`](templates/) | `AGENTS.md`, `CLAUDE.md`, spec + checkpoint-policy starting points |
+| [`skills/`](skills/) | The pipeline as Claude Code skills: `/foundry-spec`, `/foundry-bootstrap`, `/foundry-slice` |
 | [`examples/`](examples/) | Worked examples (Phase 0 on `family-wisdom`) |
+
+## Using it (the skills)
+
+The gate loop is packaged as Claude Code skills in [`skills/`](skills/),
+symlinked into `~/.claude/skills/` so they work in any repo on this machine:
+
+```bash
+mkdir -p ~/.claude/skills
+for s in skills/*/; do ln -sfn "$PWD/$s" ~/.claude/skills/"$(basename "$s")"; done
+```
+
+- `/foundry-spec` — gate-1 spec for a product or slice; stops for approval.
+- `/foundry-bootstrap` — Day-1 scaffold: `AGENTS.md`, CI, hooks, walking
+  skeleton, first deploy.
+- `/foundry-slice` — the loop: spec → plan → tests-first → implement → PR,
+  with hard gate stops.
+
+See [`decisions/0002-skills-as-delivery-form.md`](decisions/0002-skills-as-delivery-form.md)
+for why skills and not an orchestrator app.
 
 ## Design principles (the load-bearing ones)
 
