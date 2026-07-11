@@ -1,0 +1,70 @@
+# AI Dev Foundry
+
+A reusable, supervised, stack-agnostic system for letting AI run the software
+development lifecycle — requirements → docs → implementation → testing →
+deployment → bug-fixing — with a human at a small number of high-signal
+checkpoints.
+
+This repo is the **knowledge base and design** for that system. It is mostly
+Markdown, diagrams, and copy-paste templates. It is not (yet) running code — the
+first working instance is being validated on the sibling `family-wisdom` project
+(see [`examples/family-wisdom-phase0.md`](examples/family-wisdom-phase0.md)).
+
+> The name is a placeholder — a "foundry" forges raw material into a finished
+> product, which is what this pipeline does. Rename freely.
+
+## The one-line verdict
+
+**Assemble ~85%, build ~15%.** Do not build a bespoke agent platform. Assemble
+commodity parts (agent harness, spec framework, CI, deploy gates, error
+tracking, memory) and build only the thin *checkpoint spine* that walks a change
+from requirements to production and decides where a human looks. All 10 research
+dimensions reached this independently. See
+[`decisions/0001-assemble-over-build.md`](decisions/0001-assemble-over-build.md).
+
+## The pipeline
+
+![Supervised AI development pipeline](diagrams/pipeline.svg)
+
+Seven automated stages, five human checkpoints, one production feedback loop.
+The stages are commodity; the checkpoints and the loop are what you own.
+
+## How to navigate
+
+| Start here | For |
+|---|---|
+| [`docs/00-overview.md`](docs/00-overview.md) | The idea, the verdict, and what "the system" actually is |
+| [`docs/01-reference-architecture.md`](docs/01-reference-architecture.md) | The pipeline, the 5 gates, and the 15% you build |
+| [`docs/02-tool-stack.md`](docs/02-tool-stack.md) | The recommended stack, stage by stage, plus what to avoid |
+| [`docs/03-reality-check.md`](docs/03-reality-check.md) | Corrected benchmarks, cost, security, and failure modes |
+| [`docs/04-rollout-plan.md`](docs/04-rollout-plan.md) | Phase 0→4 adoption, validating on `family-wisdom` first |
+| [`docs/research/`](docs/research/) | The raw, cited, fact-checked research notes (10 dimensions) |
+| [`templates/`](templates/) | `AGENTS.md`, `CLAUDE.md`, spec + checkpoint-policy starting points |
+| [`examples/`](examples/) | Worked examples (Phase 0 on `family-wisdom`) |
+
+## Design principles (the load-bearing ones)
+
+1. **Your durable assets are specs, `AGENTS.md`/`CLAUDE.md`, hooks, prompts, and
+   eval-suites — not runtime code.** Models improve every few months and each
+   generation lets you delete scaffolding. Keep custom code thin and swappable.
+2. **Deterministic gates decide; agents self-heal; LLM judges only complement;
+   humans sign off.** Never let an LLM be the sole gate.
+3. **Treat agent output as untrusted by default.** ~45% of AI-generated code
+   carries an OWASP Top 10 vuln; benchmarks overstate real-world reliability.
+4. **Supervise at a few semantic boundaries, not every tool call.** Per-call
+   prompts cause approval fatigue (users rubber-stamp ~93% of them).
+5. **Single writer.** Default to one well-tooled agent; parallelize reads, not
+   writes. Multi-agent is great for research, poor for coding.
+
+## Status
+
+- Research complete (mid-2026, fan-out + adversarial fact-check). See
+  `docs/research/`.
+- Design complete (this repo).
+- Implementation: **Phase 0 pending** on `family-wisdom`.
+
+## A standing caveat
+
+This space moved multiple times in H1 2026. Every specific benchmark number,
+price, and "beats-X" claim in here is largely vendor-self-reported. Re-verify
+against primary sources before betting on any single figure.

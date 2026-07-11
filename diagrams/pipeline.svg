@@ -1,0 +1,61 @@
+<svg width="680" viewBox="0 0 680 672" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Supervised AI software-development pipeline</title>
+<desc>Seven automated stages run top to bottom — requirements, spec, plan, implement, review, deploy, production. Five human checkpoint gates sit beside the transitions: approve spec, approve plan, approve tests plus CI, review diff, approve production plus canary. A bug-fix loop feeds production signals back into the implement stage via MCP.</desc>
+<style>
+.th{font:500 14px sans-serif;fill:#2C2C2A}
+.stage{fill:#F1EFE8;stroke:#5F5E5A;stroke-width:.5}
+.sub{font:12px sans-serif;fill:#5F5E5A}
+.gate{fill:#EEEDFE;stroke:#534AB7;stroke-width:.5}
+.gate-t{font:500 14px sans-serif;fill:#3C3489}
+.loop{fill:#FAECE7;stroke:#993C1D;stroke-width:.5}
+.loop-t{font:500 14px sans-serif;fill:#712B13}
+.loop-s{font:12px sans-serif;fill:#993C1D}
+.arr{stroke:#888780;stroke-width:1.5;fill:none}
+.arrc{stroke:#D85A30;stroke-width:1.5;fill:none}
+.lead{stroke:#B4B2A9;stroke-width:.75;stroke-dasharray:3 3;fill:none}
+.lg{font:12px sans-serif;fill:#444441}
+@media (prefers-color-scheme:dark){
+.th{fill:#E8E6DF}.sub{fill:#B4B2A9}
+.stage{fill:#2C2C2A;stroke:#B4B2A9}
+.gate{fill:#26215C;stroke:#AFA9EC}.gate-t{fill:#CECBF6}
+.loop{fill:#4A1B0C;stroke:#F0997B}.loop-t{fill:#F5C4B3}.loop-s{fill:#F0997B}
+.lg{fill:#B4B2A9}
+}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<rect x="40" y="16" width="14" height="14" rx="3" class="stage"/><text x="60" y="27" class="lg">automated stage</text>
+<rect x="195" y="16" width="14" height="14" rx="3" class="gate"/><text x="215" y="27" class="lg">human checkpoint</text>
+<rect x="360" y="16" width="14" height="14" rx="3" class="loop"/><text x="380" y="27" class="lg">bug-fix loop</text>
+
+<rect x="40" y="50" width="210" height="52" rx="8" class="stage"/><text x="145" y="72" class="th" text-anchor="middle">Requirements</text><text x="145" y="90" class="sub" text-anchor="middle">intake + triage</text>
+<rect x="40" y="130" width="210" height="52" rx="8" class="stage"/><text x="145" y="152" class="th" text-anchor="middle">Spec</text><text x="145" y="170" class="sub" text-anchor="middle">+ acceptance criteria</text>
+<rect x="40" y="210" width="210" height="52" rx="8" class="stage"/><text x="145" y="232" class="th" text-anchor="middle">Plan + tasks</text><text x="145" y="250" class="sub" text-anchor="middle">design, decompose</text>
+<rect x="40" y="290" width="210" height="52" rx="8" class="stage"/><text x="145" y="312" class="th" text-anchor="middle">Implement</text><text x="145" y="330" class="sub" text-anchor="middle">code + write tests</text>
+<rect x="40" y="370" width="210" height="52" rx="8" class="stage"/><text x="145" y="392" class="th" text-anchor="middle">Review</text><text x="145" y="410" class="sub" text-anchor="middle">PR + automated CI</text>
+<rect x="40" y="450" width="210" height="52" rx="8" class="stage"/><text x="145" y="472" class="th" text-anchor="middle">Deploy</text><text x="145" y="490" class="sub" text-anchor="middle">canary + feature flags</text>
+<rect x="40" y="530" width="210" height="52" rx="8" class="stage"/><text x="145" y="552" class="th" text-anchor="middle">Production</text><text x="145" y="570" class="sub" text-anchor="middle">monitored, instrumented</text>
+
+<line x1="145" y1="104" x2="145" y2="126" class="arr" marker-end="url(#arrow)"/>
+<line x1="145" y1="184" x2="145" y2="206" class="arr" marker-end="url(#arrow)"/>
+<line x1="145" y1="264" x2="145" y2="286" class="arr" marker-end="url(#arrow)"/>
+<line x1="145" y1="344" x2="145" y2="366" class="arr" marker-end="url(#arrow)"/>
+<line x1="145" y1="424" x2="145" y2="446" class="arr" marker-end="url(#arrow)"/>
+<line x1="145" y1="504" x2="145" y2="526" class="arr" marker-end="url(#arrow)"/>
+
+<line x1="158" y1="196" x2="298" y2="196" class="lead"/>
+<line x1="158" y1="276" x2="298" y2="276" class="lead"/>
+<line x1="158" y1="356" x2="298" y2="356" class="lead"/>
+<line x1="158" y1="436" x2="298" y2="436" class="lead"/>
+<line x1="158" y1="516" x2="298" y2="516" class="lead"/>
+
+<rect x="300" y="179" width="300" height="34" rx="17" class="gate"/><text x="450" y="200" class="gate-t" text-anchor="middle">gate 1 · approve spec</text>
+<rect x="300" y="259" width="300" height="34" rx="17" class="gate"/><text x="450" y="280" class="gate-t" text-anchor="middle">gate 2 · approve plan</text>
+<rect x="300" y="339" width="300" height="34" rx="17" class="gate"/><text x="450" y="360" class="gate-t" text-anchor="middle">gate 3 · approve tests + CI</text>
+<rect x="300" y="419" width="300" height="34" rx="17" class="gate"/><text x="450" y="440" class="gate-t" text-anchor="middle">gate 4 · review diff (risk-routed)</text>
+<rect x="300" y="499" width="300" height="34" rx="17" class="gate"/><text x="450" y="520" class="gate-t" text-anchor="middle">gate 5 · approve prod + canary</text>
+
+<path d="M145 584 L145 626 L338 626" class="arrc" marker-end="url(#arrow)"/>
+<rect x="350" y="602" width="280" height="48" rx="8" class="loop"/><text x="490" y="622" class="loop-t" text-anchor="middle">bug-fix loop</text><text x="490" y="640" class="loop-s" text-anchor="middle">prod signal &#8594; agent, via MCP</text>
+<path d="M630 602 L630 316 L256 316" class="arrc" marker-end="url(#arrow)"/>
+</svg>
