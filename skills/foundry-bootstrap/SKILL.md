@@ -1,49 +1,106 @@
 ---
 name: foundry-bootstrap
-description: Day-1 bootstrap of a brand-new project per the AI Dev Foundry greenfield playbook — scaffold the repo, AGENTS.md/CLAUDE.md, toolchain, CI with required checks, enforcement hooks, walking skeleton, first deploy. Use when starting a new repo from an approved spec — triggers like "bootstrap the project", "scaffold this", "day 1", "set up the new repo".
+description: Interactive Day-1 bootstrap of a brand-new project per the AI Dev Foundry greenfield playbook — asks the setup questions (remote/visibility, stack, deploy timing), scaffolds the standard foundation (AGENTS.md/CLAUDE.md, toolchain, CI with required checks, enforcement hooks, walking skeleton), creates the GitHub remote via gh when available, deploys, and registers the project in the foundry. Works from an approved spec, or spec-less in foundation mode. Triggers - "bootstrap the project", "scaffold this", "new project", "day 1", "set up the repo".
 ---
 
 # Foundry: greenfield bootstrap
 
-Turn an approved gate-1 spec into a repo where every pipeline stage already
-runs. Target: one session, exit criterion met.
-
-**Precondition:** an approved spec exists. If not, run the `foundry-spec`
-flow first — do not scaffold from a verbal idea.
+Turn an idea (ideally an approved gate-1 spec) into a repo where every
+pipeline stage already runs — the same standard foundation every foundry
+project starts from. Target: one session.
 
 Read first:
 - `~/Documents/Projects/ai-dev-foundry/docs/05-greenfield-playbook.md`
-- `~/Documents/Projects/ai-dev-foundry/templates/` (AGENTS.md, CLAUDE.md)
+- `~/Documents/Projects/ai-dev-foundry/templates/`
 
-## Steps
+Two modes:
 
-1. **Stack.** Propose the most agent-legible mainstream stack that fits the
-   spec (typed, well-documented, fast deterministic toolchain — e.g.
-   TypeScript/Next.js or Python/FastAPI + uv + ruff + pyright). One
-   confirmation from the user, then proceed.
-2. **Scaffold.** `git init`; fill `AGENTS.md` from the template with *real,
-   verified* commands (no placeholders left); add `CLAUDE.md` importing it;
-   copy the approved spec into `specs/`.
-3. **Toolchain.** Formatter, linter, typechecker, test runner installed; run
-   each documented command and confirm it actually works.
-4. **Walking skeleton.** The thinnest end-to-end pipe through every layer
-   (UI → logic → storage), covered by one real test, green.
-5. **CI.** Lint + typecheck + tests + SAST/SCA (e.g. `pip-audit`/`bandit` or
-   `npm audit`/semgrep) on every PR. Tell the user which repo settings need
-   their click: required checks, branch protection (no direct pushes to
-   `main`), no self-approval.
-6. **Enforcement hooks, not prose.** Add `.claude/settings.json` in the
-   target repo: a `PreToolUse` hook that requires confirmation on edits to
-   test files, and a deny/ask rule for `git push` to `main`. Verify the
-   syntax against current Claude Code hooks docs at write time.
-7. **Deploy the skeleton to production now** (any PaaS with atomic deploys).
-   Document the deploy command in `AGENTS.md`. Do not defer this step.
-8. **Exit check.** A fresh agent could: clone → read `AGENTS.md` → run every
-   documented check → get an unambiguous green/red. Verify by actually
-   running the commands, then report results with evidence.
+- **Spec mode** (preferred): an approved spec exists; the walking skeleton is
+  the thinnest end-to-end slice from that spec.
+- **Foundation mode**: no spec yet. Scaffold everything generic; the walking
+  skeleton is a healthcheck pipe (app boots, one real end-to-end test proves
+  it). Gate 1 then happens before the *first feature slice* — record that in
+  `specs/README.md` so it can't be silently skipped.
 
-## Report back
+## 1 — Preflight + interview
 
-What was scaffolded, the verified command outputs, and the short list of
-actions only the user can do (create the remote repo, PaaS account, flip
-branch-protection settings).
+- Get the project **name** and a **one-line purpose** from the conversation;
+  ask plainly if missing.
+- Check `gh auth status` to learn whether GitHub is available.
+- Ask the setup questions in **one round** (use AskUserQuestion when
+  available; give a recommendation per question):
+  1. **Remote**: GitHub private / GitHub public / local-only for now. Offer
+     GitHub options only if `gh` is authenticated. If public, settle the
+     license in the same breath.
+  2. **Stack**: recommend the most agent-legible mainstream stack for the
+     idea (typed, well-documented, fast deterministic toolchain — e.g.
+     Python + uv + ruff + pyright + pytest, or TypeScript/Next.js +
+     vitest); offer 1–2 sane alternatives.
+  3. **Deploy**: production deploy today (playbook default — recommend it)
+     or defer. If deferred, record deploy as the first open task and state
+     what deferring risks (retrofitting deploy later is where side projects
+     die).
+
+## 2 — Scaffold the standard foundation
+
+In a **new sibling directory** (never inside the foundry repo):
+
+- `git init`; `.gitignore` for the stack; `README.md` with the one-liner.
+- `AGENTS.md` from the template — every command real and verified by the end
+  of step 3; no placeholders left at exit.
+- `CLAUDE.md` importing `AGENTS.md`.
+- `specs/`: the approved spec if one exists; otherwise `specs/README.md`
+  stating "gate 1 pending — no feature slice before an approved spec".
+- `docs/checkpoint-policy.md` **copied** from the foundry templates
+  (self-containment rule below).
+
+## 3 — Toolchain, skeleton, CI, hooks
+
+- Toolchain per the chosen stack: formatter, linter, typechecker, test
+  runner — run each documented command and confirm it actually works.
+- Walking skeleton per mode, covered by one real test, green.
+- CI on every PR: lint + typecheck + tests + SAST/SCA, as required checks.
+- Enforcement hooks in the new repo's `.claude/settings.json`: confirm-on-
+  edit for test files, deny/ask for pushes to `main`. Verify the syntax
+  against current Claude Code hooks docs at write time — do not trust
+  memory.
+
+## 4 — Remote (if chosen)
+
+- `gh repo create <name> --private|--public --source=. --push`. The user's
+  visibility answer in the interview is the approval to create it — do not
+  create a remote they didn't ask for.
+- Attempt branch protection / required status checks via `gh api`. If the
+  plan or permissions block it (common for private repos on free plans),
+  say so plainly, fall back to hooks + discipline, and list the manual
+  toggles for later.
+
+## 5 — Deploy (if chosen)
+
+- Deploy the skeleton to a PaaS with atomic/immutable deploys; document the
+  exact deploy command in `AGENTS.md`.
+
+## 6 — Register with the foundry (the two-way link)
+
+- In the **new repo**: a Provenance line in `README.md` — "Bootstrapped by
+  [ai-dev-foundry] at commit `<hash>` on `<date>`."
+- In the **foundry repo**: append a row to `PROJECTS.md` (project, path,
+  remote, bootstrapped date, foundry commit, status) and commit it there.
+
+## 7 — Exit check + report
+
+- A fresh agent could: clone → read `AGENTS.md` → run every documented
+  check → get an unambiguous green/red. Verify by actually running the
+  commands, not by asserting.
+- Report: what was scaffolded, verified command outputs, which mode ran,
+  and the short list of actions only the user can do (tokens, PaaS account,
+  plan-limited repo settings).
+
+## Rules
+
+- **The target repo is self-contained**: copy foundry assets in; never
+  reference foundry paths from the new project — clones and CI must work
+  without this machine.
+- Nothing outward-facing beyond what the interview approved.
+- No placeholder left behind: if a value is unknown, ask or cut the
+  feature — don't scaffold TODOs.

@@ -14,6 +14,8 @@ to run it (`templates/`, `skills/`).
 - `templates/` — copy-into-target-project starting points.
 - `skills/` — Claude Code skills, symlinked into `~/.claude/skills/` so they
   work in any repo: `foundry-spec`, `foundry-bootstrap`, `foundry-slice`.
+- `PROJECTS.md` — registry of bootstrapped projects; `foundry-bootstrap`
+  appends a row here (and stamps provenance in the target repo).
 - `examples/` — worked examples.
 
 ## Conventions

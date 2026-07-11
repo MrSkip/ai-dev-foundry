@@ -28,6 +28,12 @@ holiday reminders, personalized greetings — rebuilt from scratch).
 
 One agent session produces a repo where all seven pipeline stages already run:
 
+> The `foundry-bootstrap` skill automates this section interactively (remote
+> creation via `gh`, stack choice, deploy timing, foundry registration in
+> `PROJECTS.md`). It can also run **before** the spec, in *foundation mode*:
+> the skeleton is then a bare healthcheck pipe, and gate 1 moves to just
+> before the first feature slice instead of before bootstrap.
+
 - [ ] `git init`; first commit contains the spec, `AGENTS.md` (from
   [the template](../templates/AGENTS.md), filled with real commands), and
   `CLAUDE.md` importing it.

@@ -42,6 +42,7 @@ The stages are commodity; the checkpoints and the loop are what you own.
 | [`docs/research/`](docs/research/) | The raw, cited, fact-checked research notes (10 dimensions) |
 | [`templates/`](templates/) | `AGENTS.md`, `CLAUDE.md`, spec + checkpoint-policy starting points |
 | [`skills/`](skills/) | The pipeline as Claude Code skills: `/foundry-spec`, `/foundry-bootstrap`, `/foundry-slice` |
+| [`PROJECTS.md`](PROJECTS.md) | Registry of projects bootstrapped by the foundry (the foundry↔project link) |
 | [`examples/`](examples/) | Worked examples (Phase 0 on `family-wisdom`) |
 
 ## Using it (the skills)
@@ -55,8 +56,11 @@ for s in skills/*/; do ln -sfn "$PWD/$s" ~/.claude/skills/"$(basename "$s")"; do
 ```
 
 - `/foundry-spec` — gate-1 spec for a product or slice; stops for approval.
-- `/foundry-bootstrap` — Day-1 scaffold: `AGENTS.md`, CI, hooks, walking
-  skeleton, first deploy.
+- `/foundry-bootstrap` — interactive Day-1 scaffold: setup questions
+  (remote/visibility, stack, deploy timing), `AGENTS.md`, CI, hooks, walking
+  skeleton, GitHub remote via `gh`, first deploy; registers the project in
+  [`PROJECTS.md`](PROJECTS.md). Runs from an approved spec or spec-less in
+  foundation mode.
 - `/foundry-slice` — the loop: spec → plan → tests-first → implement → PR,
   with hard gate stops.
 
