@@ -1,0 +1,10 @@
+# Optional — only when deploying to Railway. The healthcheck gates the
+# deploy: the service only goes live once /health answers.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 60
+restartPolicyType = "ON_FAILURE"

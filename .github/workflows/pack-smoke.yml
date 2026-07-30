@@ -1,0 +1,19 @@
+# The stack packs ship runnable code (toolchain config, hooks, a walking
+# skeleton), so the packs get checked like code: materialize one the way
+# `foundry-bootstrap` does and run its own six commands. See ADR 0003.
+name: pack-smoke
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  python-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: scripts/pack-smoke.sh python

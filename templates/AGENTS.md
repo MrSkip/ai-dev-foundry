@@ -43,7 +43,9 @@ ground-truth oracle — keep them fast and deterministic.
 - Language / framework versions: <...>
 - Code style: <formatter + linter; "run <cmd>, do not hand-format">
 - Directory layout: <where code, tests, and config live>
-- Naming / patterns to match: <point at 1–2 exemplar files>
+- Naming / patterns to match: <point at 1–2 exemplar files the project will
+  *keep* — never at Day-1 scaffolding, or agents imitate a design you are
+  about to delete>
 
 ## Standing rules (the non-negotiables)
 
