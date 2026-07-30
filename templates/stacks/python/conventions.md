@@ -41,6 +41,14 @@ that *must* hold belongs in the toolchain config or a hook, not here).
   maintained. Runtime dependencies start at zero — every addition is a
   gate-2 (plan) decision.
 
+## Hooks
+
+- `.claude/hooks/*.py` are executed by the **system** `python3`, not the
+  project venv: standard library only, and no syntax newer than 3.9 outside
+  annotations. A `PreToolUse` hook that crashes fails *open* — the guard
+  disappears and nothing reports it — so each hook is exercised as a
+  subprocess by a test, not only imported.
+
 ## Evolution rule
 
 A convention that gets violated twice becomes a ruff rule, CI step, or hook.

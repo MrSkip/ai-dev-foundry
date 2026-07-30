@@ -21,7 +21,8 @@ for the reasoning (the enforcement ladder).
 | `Dockerfile` | `Dockerfile` | uv image, two-layer cache |
 | `railway.toml` | `railway.toml` | **Optional** — only when deploying to Railway |
 | `claude/settings.json` | `.claude/settings.json` | Hook registration |
-| `claude/hooks/*.py` | `.claude/hooks/` | Test-edit confirm; deny push to main |
+| `claude/hooks/*.py` | `.claude/hooks/` | Test-edit confirm; deny push to main. Run by the **system** `python3` — stdlib only, no syntax past 3.9 |
+| `skeleton/tests/test_guard_main_push.py` | `tests/test_guard_main_push.py` | The push guard's decision matrix; keep it — a guard nobody tests is a guard that fails open |
 | `skeleton/app/` | `<module>/` | **Rename** dir + module references; the server is scaffolding (see below) |
 | `skeleton/tests/test_health.py` | `tests/test_health.py` | Rename `app` imports. **The exemplar** — the file the target `AGENTS.md` should name |
 | `conventions.md` | — | Source for the target `AGENTS.md` Conventions section; do not copy wholesale |
