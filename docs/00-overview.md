@@ -41,9 +41,8 @@ only the thin glue." That convergence is the main result.
    and untrusted by, the implementation agent. Tests are the executable spec;
    the coder must not be able to weaken them silently.
 
-Everything else is assembled. See
-[`01-reference-architecture.md`](01-reference-architecture.md) and
-[`02-tool-stack.md`](02-tool-stack.md).
+Everything else is assembled. See [`pipeline.md`](pipeline.md) for what runs at
+each stage and [`02-tool-stack.md`](02-tool-stack.md) for the parts.
 
 > **Scale note:** the list above is the full, team-scale system. At solo /
 > side-project scale most of it is deferred — GitHub's primitives (PRs,

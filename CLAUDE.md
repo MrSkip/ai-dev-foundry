@@ -8,8 +8,12 @@ by `scripts/pack-smoke.sh` (see CI below), not written by hand and hoped for.
 
 ## Map
 
-- `docs/00`–`05` — synthesized design. Read `00-overview.md` first;
-  `05-greenfield-playbook.md` is the "start a new project" path.
+- `docs/pipeline.md` — the operational front door: what happens at each of the
+  seven stages, which asset does it, and what is actually built vs. deferred.
+  Keep its status table honest; a stage described as running must really run.
+- `docs/00`–`05` — synthesized design (numbering is historical, with gaps).
+  `05-greenfield-playbook.md` is the "start a new project" path; the rest is
+  background that justified the design.
 - `docs/research/` — the cited evidence layer. Each file ends with
   **Fact-check corrections** — the load-bearing part.
 - `decisions/` — ADRs (`NNNN-slug.md`). New significant decision → new ADR.
@@ -45,7 +49,8 @@ by `scripts/pack-smoke.sh` (see CI below), not written by hand and hoped for.
   never reference foundry paths either. Each side has to survive the other
   being deleted (ADR 0004).
 - "CI" for this repo is coherence — relative links resolve, the README nav
-  table matches the actual files, doc numbering stays gapless — plus one real
+  table matches the actual files, no doc claims a capability that isn't
+  built — plus one real
   check: `.github/workflows/pack-smoke.yml` runs `scripts/pack-smoke.sh`,
   which materializes a stack pack the way `foundry-bootstrap` does and runs
   its six commands. Run it locally before touching anything in

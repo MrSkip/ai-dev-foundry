@@ -34,8 +34,8 @@ The stages are commodity; the checkpoints and the loop are what you own.
 
 | Start here | For |
 |---|---|
+| [`docs/pipeline.md`](docs/pipeline.md) | **What the system does**: each of the seven stages — goal, what runs, artifact, gate, and honest status |
 | [`docs/00-overview.md`](docs/00-overview.md) | The idea, the verdict, and what "the system" actually is |
-| [`docs/01-reference-architecture.md`](docs/01-reference-architecture.md) | The pipeline, the 5 gates, and the 15% you build |
 | [`docs/02-tool-stack.md`](docs/02-tool-stack.md) | The recommended stack, stage by stage, plus what to avoid |
 | [`docs/03-reality-check.md`](docs/03-reality-check.md) | Corrected benchmarks, cost, security, and failure modes |
 | [`docs/04-rollout-plan.md`](docs/04-rollout-plan.md) | Phase 0→4 adoption on an *existing* codebase |
