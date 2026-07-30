@@ -9,8 +9,10 @@ that *must* hold belongs in the toolchain config or a hook, not here).
 - Flat layout: `<module>/` at the repo root, `tests/` beside it. No build
   backend — the project is an app, not a library. Imports resolve via cwd
   (`python -m`) and pytest's `pythonpath = ["."]`.
-- One module per concern, small files. The exemplar pair to imitate is the
-  walking skeleton: `<module>/health.py` + `tests/test_health.py`.
+- One module per concern, small files.
+- The exemplar to imitate is `tests/test_health.py`. The skeleton server
+  (`<module>/health.py`) is Day-1 scaffolding, not a design to copy — the
+  first slice that needs a real HTTP surface replaces it.
 
 ## Typing
 

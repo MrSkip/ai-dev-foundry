@@ -1,8 +1,12 @@
 """Walking skeleton: a healthcheck HTTP server.
 
-This is the foundation-mode pipe — it proves boot → serve → deploy works end
-to end. It is not a feature; the first feature slice replaces or extends it
-only after an approved gate-1 spec (see specs/README.md).
+Scaffolding, not an exemplar. It proves boot → serve → deploy works end to end
+on Day 1, and that is all it is for; the first feature slice is expected to
+replace it (stdlib http.server is single-threaded and not a production server)
+once an approved gate-1 spec exists — see specs/README.md.
+
+Do not imitate this module's design in product code. The file worth copying in
+this pack is tests/test_health.py.
 """
 
 import json
@@ -16,7 +20,9 @@ class HealthHandler(BaseHTTPRequestHandler):
         if self.path != "/health":
             self.send_error(404)
             return
-        body = json.dumps({"status": "ok", "app": "app", "version": __version__}).encode()
+        body = json.dumps(
+            {"status": "ok", "service": "<project-name>", "version": __version__}
+        ).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))

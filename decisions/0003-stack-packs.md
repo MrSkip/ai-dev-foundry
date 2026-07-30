@@ -56,3 +56,25 @@ Two constraints:
 - **Revisit if:** a pack accumulates enough prose that agents stop following
   it (split/ruthlessly cut), or slice failure data justifies a per-stack
   design skill after all.
+
+## Amendment — 2026-07-30
+
+Two corrections from reviewing the first pack in use. The decision stands;
+rung 2 of the ladder was too loosely specified.
+
+1. **The walking skeleton is scaffolding, not the exemplar.** Naming
+   `<module>/health.py` as a file to imitate pointed agents at a
+   single-threaded stdlib server that the first real slice deletes — a design
+   anchor with a one-slice shelf life. The exemplar is now
+   `tests/test_health.py` (hermetic, real surface, no mocks), which is code
+   the project keeps. Generalized: an exemplar must be code that survives the
+   next slice.
+2. **A pack that ships runnable code gets checked like code.**
+   `scripts/pack-smoke.sh` materializes a pack the way `foundry-bootstrap`
+   does — slots filled, module renamed — and runs its six commands in CI.
+   This was not theoretical: the check's first run caught that ruff 0.16
+   widened its default rule set, so the Python pack's own hooks would have
+   failed lint in any project bootstrapped that day. The pack's dev toolchain
+   is deliberately unpinned (each project pins at bootstrap via `uv.lock`),
+   which is what makes an unpinned-canary check necessary rather than
+   optional.

@@ -15,6 +15,7 @@ def current_branch(cwd: str) -> str:
             capture_output=True,
             text=True,
             timeout=5,
+            check=False,  # detached HEAD is a non-zero exit, not an error here
         )
         return out.stdout.strip()
     except OSError:

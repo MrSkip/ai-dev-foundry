@@ -1,4 +1,9 @@
-"""End-to-end test for the walking skeleton: boot the server, hit /health."""
+"""End-to-end test for the walking skeleton: boot the server, hit /health.
+
+This file is the pack's exemplar — the one to imitate when writing new tests:
+hermetic (OS-assigned port, no shared state, no real network), driving the
+real surface rather than mocks, one behavior per test.
+"""
 
 import json
 import threading
@@ -29,7 +34,7 @@ def test_health_endpoint_end_to_end() -> None:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=5) as resp:
             assert resp.status == 200
             body = json.loads(resp.read())
-    assert body == {"status": "ok", "app": "app", "version": __version__}
+    assert body == {"status": "ok", "service": "<project-name>", "version": __version__}
 
 
 def test_unknown_path_is_404() -> None:
