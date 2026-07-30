@@ -6,8 +6,7 @@ finishing the whole thing. Do not skip Phase 0.
 > This plan is written for adopting the pipeline on an **existing** codebase.
 > For a brand-new project, Phase 0 collapses into an afternoon bootstrap and
 > the gates exist from the first commit — follow
-> [`05-greenfield-playbook.md`](05-greenfield-playbook.md) instead (that is
-> the path the `family-wisdom` restart takes).
+> [`05-greenfield-playbook.md`](05-greenfield-playbook.md) instead.
 
 ## Phase 0 — foundation (highest ROI; do this first)
 
@@ -25,7 +24,7 @@ and get a clear pass/fail. Without this, everything downstream is unreliable.
 > 2026 telemetry found quality degradation across both high- and low-maturity
 > orgs. Treat Phase 0 as necessary, not sufficient; the gates do the rest.
 
-See the worked example: [`../examples/family-wisdom-phase0.md`](../examples/family-wisdom-phase0.md).
+See the worked example: [`../examples/phase0-brownfield-checklist.md`](../examples/phase0-brownfield-checklist.md).
 
 ## Phase 1 — supervised manual
 

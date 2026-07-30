@@ -6,8 +6,9 @@ idea, little or no code, and one developer. Greenfield is the easy mode for
 this system, because every gate can exist from the first commit. Phase 0
 shrinks from "make a legacy repo legible" to an afternoon of scaffolding.
 
-Worked example throughout: the `family-wisdom` restart (family event calendar,
-holiday reminders, personalized greetings — rebuilt from scratch).
+Read this as stack- and project-agnostic: it is the path every project takes,
+not a retelling of one. Real runs are recorded in
+[`../PROJECTS.md`](../PROJECTS.md).
 
 ## Day 0 — spec before repo (no code yet)
 
@@ -67,12 +68,20 @@ checks run ~95%:
 1. **Mechanical**: ruff/pyright/CI config, hooks — agent-agnostic by
    construction; the toolchain doesn't care who wrote the code.
 2. **Imitable**: exemplar files named in `AGENTS.md` — agents copy working
-   code far more reliably than they follow abstract guidance.
+   code far more reliably than they follow abstract guidance. Name only code
+   the project will *keep*: a walking skeleton is scaffolding, and pointing
+   agents at it makes them imitate a design due for deletion.
 3. **Prose**: a short `AGENTS.md` conventions section — last resort only.
 
 Packs are **extracted, never speculative**: content enters a pack after it
-shipped green in a real project (the Python pack is the `family-wisdom-v2`
-bootstrap, verbatim), or when a recurring gate-3/gate-4 finding demands it.
+shipped green in a real project (each pack's README names the bootstrap it
+came from; the projects are in [`../PROJECTS.md`](../PROJECTS.md)), or when a
+recurring gate-3/gate-4 finding demands it.
+Because a pack ships runnable files, it is checked like code:
+`scripts/pack-smoke.sh` materializes it the way the bootstrap would and runs
+its own commands in CI. An unverified pack only proves it worked on the day
+it was extracted — unpinned dev toolchains move underneath it.
+
 The evolution loop mirrors the escaped-defect KPI: a convention violated
 twice becomes a ruff rule, CI step, or hook — updated in the pack, so every
 future bootstrap inherits the lesson. Per-stack design-guidance *skills* are

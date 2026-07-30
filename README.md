@@ -5,10 +5,11 @@ development lifecycle — requirements → docs → implementation → testing �
 deployment → bug-fixing — with a human at a small number of high-signal
 checkpoints.
 
-This repo is the **knowledge base and design** for that system. It is mostly
-Markdown, diagrams, and copy-paste templates. It is not (yet) running code — the
-first working instance is being validated on the sibling `family-wisdom` project
-(see [`examples/family-wisdom-phase0.md`](examples/family-wisdom-phase0.md)).
+This repo is the **knowledge base and design** for that system: mostly Markdown,
+diagrams, and copy-paste templates, plus the per-stack packs in
+[`templates/stacks/`](templates/stacks/) that a bootstrap copies in wholesale.
+It is not an application — the pipeline runs inside the projects it bootstraps,
+which are listed in [`PROJECTS.md`](PROJECTS.md).
 
 > The name is a placeholder — a "foundry" forges raw material into a finished
 > product, which is what this pipeline does. Rename freely.
@@ -43,7 +44,8 @@ The stages are commodity; the checkpoints and the loop are what you own.
 | [`templates/`](templates/) | `AGENTS.md`, `CLAUDE.md`, spec + checkpoint-policy starting points; per-stack packs in [`templates/stacks/`](templates/stacks/) |
 | [`skills/`](skills/) | The pipeline as Claude Code skills: `/foundry-spec`, `/foundry-bootstrap`, `/foundry-slice` |
 | [`PROJECTS.md`](PROJECTS.md) | Registry of projects bootstrapped by the foundry (the foundry↔project link) |
-| [`examples/`](examples/) | Worked examples (Phase 0 on `family-wisdom`) |
+| [`scripts/`](scripts/) | `pack-smoke.sh` — materializes a stack pack and runs its checks (also runs in CI) |
+| [`examples/`](examples/) | Worked examples — the Phase 0 brownfield checklist |
 
 ## Using it (the skills)
 
@@ -86,8 +88,9 @@ for why skills and not an orchestrator app.
 - Research complete (mid-2026, fan-out + adversarial fact-check). See
   `docs/research/`.
 - Design complete (this repo).
-- Implementation: `family-wisdom` restarting from scratch via the
-  [greenfield playbook](docs/05-greenfield-playbook.md).
+- Implementation: in use on the projects in [`PROJECTS.md`](PROJECTS.md), each
+  bootstrapped via the [greenfield playbook](docs/05-greenfield-playbook.md).
+  Phase 4 needs ≥2 of them under one spine.
 
 ## A standing caveat
 
